@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Algo dulce viene en camino · Baby Shower de Baby Hailey</title>
+  <title>Una princesita viene en camino · Baby Shower de Baby Hailey</title>
 
   <!-- Fonts from Google Fonts (free):
        Pinyon Script = fancy cursive, Cormorant Garamond = elegant serif, Montserrat = small spaced-out labels -->
@@ -148,9 +148,24 @@
       margin: 6px 0 0;
       font-family: 'Pinyon Script', cursive;
       font-weight: 400;
-      font-size: clamp(46px, 9vw, 70px);
+      font-size: clamp(38px, 10vw, 62px);
       line-height: 1.05;
       color: var(--pink);
+    }
+
+    /* small italic line above the headline */
+    .lead-in {
+      margin: 14px 0 0;
+      font-style: italic;
+      font-size: 22px;
+      color: var(--pink-candy);
+    }
+    /* little bow at the end of the headline */
+    .h1-bow {
+      width: 0.75em;
+      height: 0.75em;
+      vertical-align: -0.05em;
+      color: var(--pink-candy);
     }
 
     .honoring {
@@ -674,13 +689,13 @@
     <svg class="env-candy e3 deep"  viewBox="0 0 100 100" aria-hidden="true"><use href="#bow"/></svg>
     <svg class="env-candy e4 brown" viewBox="0 0 100 100" aria-hidden="true"><use href="#bowdots"/></svg>
 
-    <p class="caps" style="margin:0">Algo dulce llegó para ti</p>
+    <p class="caps" style="margin:0">Una sorpresita llegó para ti</p>
 
     <button class="envelope" id="openEnvelope" type="button" aria-label="Abrir la invitación">
       <span class="env-back"></span>
       <span class="env-letter">
         <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bow"/></svg>
-        <span class="mini">Algo dulce<br>viene en camino</span>
+        <span class="mini">Una princesita<br>viene en camino</span>
       </span>
       <span class="env-liner"></span>
       <span class="env-pocket"></span>
@@ -734,7 +749,8 @@
       </div>
 
       <p class="caps eyebrow">Te invitamos a un baby shower</p>
-      <h1>Algo dulce<br>viene en camino</h1>
+      <p class="lead-in">Envuelta en lazos y amor,</p>
+      <h1>una princesita<br>viene en <span style="white-space:nowrap">camino&nbsp;<svg class="h1-bow" viewBox="0 0 100 100" aria-hidden="true"><use href="#bow"/></svg></span></h1>
 
       <p class="honoring">celebrando la llegada de</p>
       <p class="name">Baby Hailey</p>
@@ -919,7 +935,7 @@
                     ? `Tú y ${plusOneName.split(' ')[0]} ya están en la lista. ¡Los esperamos para celebrar!`
                     : '¡Ya estás en la lista! Te esperamos para celebrar.'],
           Maybe: [`¡Gracias, ${firstName}!`, 'Esperamos que puedas venir. Avísanos cuando sepas.'],
-          No:    [`Gracias, ${firstName}`, '¡Te vamos a extrañar! Gracias por avisarnos.']
+          No:    [`Gracias, ${firstName}`, 'Lamentamos que no puedas acompañarnos. ¡Gracias por avisarnos!']
         };
         document.getElementById('thanksTitle').textContent = messages[answer.value][0];
         document.getElementById('thanksMsg').textContent   = messages[answer.value][1];
