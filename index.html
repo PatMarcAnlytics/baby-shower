@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A Little Sweet Thing Is On The Way · Baby Shower</title>
+  <title>Algo dulce viene en camino · Baby Shower de Baby Hailey</title>
 
   <!-- Fonts from Google Fonts (free):
        Pinyon Script = fancy cursive, Cormorant Garamond = elegant serif, Montserrat = small spaced-out labels -->
@@ -18,11 +18,12 @@
     :root {
       --pink:        #F6C6D0;  /* baby pink (page background + main text on the card) */
       --pink-light:  #FBE3E8;  /* soft pink */
-      --pink-candy:  #EF9AAF;  /* brighter candy pink */
-      --pink-deep:   #D9718A;  /* accents */
-      --choc-dark:   #2E1A11;  /* darkest chocolate (card background) */
-      --choc:        #4A2C1F;  /* milk chocolate */
+      --pink-candy:  #EF9AAF;  /* brighter pink (bows) */
+      --pink-deep:   #D9718A;  /* deeper pink (bows, accents) */
+      --choc-dark:   #2E1A11;  /* darkest brown (card background) */
+      --choc:        #4A2C1F;  /* medium brown */
       --choc-light:  #8B5E46;  /* caramel */
+      --bow-brown:   #6B4330;  /* brown bows */
     }
 
     * { box-sizing: border-box; }
@@ -32,25 +33,48 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       color: var(--pink);
       background-color: var(--pink);
-      /* Sprinkles pattern: a tiny SVG repeated over the background */
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg stroke-linecap='round' stroke-width='5'%3E%3Cline x1='12' y1='20' x2='24' y2='14' stroke='%235A3A2C'/%3E%3Cline x1='70' y1='12' x2='78' y2='24' stroke='%23FFF8F3'/%3E%3Cline x1='110' y1='40' x2='124' y2='38' stroke='%23D9718A'/%3E%3Cline x1='40' y1='60' x2='46' y2='74' stroke='%238B5E46'/%3E%3Cline x1='92' y1='86' x2='104' y2='78' stroke='%235A3A2C'/%3E%3Cline x1='16' y1='108' x2='28' y2='112' stroke='%23FFF8F3'/%3E%3Cline x1='64' y1='120' x2='70' y2='132' stroke='%23D9718A'/%3E%3Cline x1='120' y1='118' x2='132' y2='124' stroke='%238B5E46'/%3E%3C/g%3E%3C/svg%3E");
+      /* Background pattern: polka dots + tiny bows, repeated */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23FBE3E8'%3E%3Ccircle cx='15' cy='15' r='3.5'/%3E%3Ccircle cx='75' cy='75' r='3.5'/%3E%3C/g%3E%3Cg fill='%23D9718A' fill-opacity='.5'%3E%3Ccircle cx='75' cy='18' r='2.5'/%3E%3Ccircle cx='18' cy='78' r='2.5'/%3E%3C/g%3E%3Cg fill='%236B4330' fill-opacity='.45'%3E%3Cpath d='M45 45l-9-5v10z M45 45l9-5v10z'/%3E%3Ccircle cx='45' cy='45' r='2.5'/%3E%3C/g%3E%3Cg fill='%23D9718A' fill-opacity='.6'%3E%3Cpath d='M105 105l-9-5v10z M105 105l9-5v10z'/%3E%3Ccircle cx='105' cy='105' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
       overflow-x: hidden;
     }
 
-    /* ---------- Chocolate drip across the top ---------- */
-    .drip { display: block; width: 100%; height: 110px; }
+    /* ---------- Satin ribbon with a bow across the top ---------- */
+    .ribbon {
+      position: relative;
+      height: 40px;
+      background: var(--pink-candy);
+      border-top: 7px solid var(--choc-dark);
+      border-bottom: 7px solid var(--choc-dark);
+    }
+    /* stitched line along the ribbon */
+    .ribbon::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      border-top: 2px dashed var(--pink-light);
+      opacity: 0.8;
+    }
+    .ribbon-bow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 150px;
+      transform: translate(-50%, -42%);
+      color: var(--pink-deep);
+      filter: drop-shadow(0 6px 6px rgba(46, 26, 17, 0.25));
+    }
 
     /* ---------- Page wrapper ---------- */
     .page {
       position: relative;
       max-width: 1000px;
-      margin: -30px auto 0;
+      margin: 100px auto 0;
       padding: 0 16px 70px;
       overflow-x: clip;
     }
 
     /* =========================================================
-       THE CARD — a chocolate box with an arched top
+       THE CARD — brown with an arched top and a bow on top
        ========================================================= */
     .card {
       position: relative;
@@ -59,7 +83,7 @@
       margin: 0 auto;
       background: var(--choc-dark);
       border-radius: 290px 290px 32px 32px;   /* the arch */
-      padding: 64px 52px 52px;
+      padding: 72px 52px 52px;
       text-align: center;
       box-shadow: 0 0 0 6px var(--pink-candy), 0 0 0 9px var(--choc-dark), 0 28px 50px rgba(46, 26, 17, 0.35);
     }
@@ -79,6 +103,18 @@
       border: 1px solid rgba(239, 154, 175, 0.45);
       border-radius: 267px 267px 14px 14px;
       pointer-events: none;
+    }
+
+    /* Big bow sitting on top of the arch */
+    .card-bow {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      top: -66px;
+      width: 150px;
+      transform: translateX(-50%);
+      color: var(--pink-candy);
+      filter: drop-shadow(0 6px 8px rgba(46, 26, 17, 0.3));
     }
 
     /* Pink medallion holding the bear */
@@ -113,7 +149,7 @@
       font-family: 'Pinyon Script', cursive;
       font-weight: 400;
       font-size: clamp(46px, 9vw, 70px);
-      line-height: 1.02;
+      line-height: 1.05;
       color: var(--pink);
     }
 
@@ -131,7 +167,7 @@
       color: var(--pink-light);
     }
 
-    /* ---------- Ornament divider: line — bonbon — line ---------- */
+    /* ---------- Divider: line — bow — line ---------- */
     .ornament {
       display: flex;
       align-items: center;
@@ -147,12 +183,12 @@
       background: linear-gradient(to right, transparent, var(--pink-candy));
     }
     .ornament::after { background: linear-gradient(to left, transparent, var(--pink-candy)); }
-    .ornament svg { width: 30px; height: 30px; }
+    .ornament svg { width: 40px; height: 40px; color: var(--pink-candy); }
 
     /* =========================================================
        DATE — classic invitation layout:
-       SATURDAY |  13  | 2:00 PM
-              DECEMBER 2026
+       SÁBADO |  13  | 2 PM
+              FEBRERO 2027
        ========================================================= */
     .date {
       display: grid;
@@ -245,18 +281,15 @@
     .btn:hover, .btn:focus-visible { transform: translateY(-2px); }
     .btn:focus-visible { outline: 3px solid var(--pink-light); outline-offset: 3px; }
 
-    /* pink outline on chocolate (registry) */
+    /* pink outline on brown (registry) */
     .btn-ghost { border: 1.5px solid var(--pink-candy); color: var(--pink); }
     .btn-ghost:hover { background: var(--pink); color: var(--choc-dark); }
 
-    /* solid chocolate (inside the pink RSVP box) */
+    /* solid brown (inside the pink RSVP box) */
     .btn-choc { background: var(--choc-dark); color: var(--pink-light); border: 1.5px solid var(--choc-dark); }
     .btn-choc:hover { background: var(--choc); }
-    /* chocolate outline (inside the pink RSVP box) */
-    .btn-choc-outline { border: 1.5px solid var(--choc-dark); color: var(--choc-dark); }
-    .btn-choc-outline:hover { background: var(--choc-dark); color: var(--pink-light); }
 
-    /* ---------- RSVP: a pink "tag" inside the chocolate box ---------- */
+    /* ---------- RSVP: a pink "tag" inside the brown card ---------- */
     .rsvp {
       position: relative;
       margin: 36px 0 0;
@@ -265,7 +298,7 @@
       border-radius: 18px;
       padding: 30px 24px 28px;
     }
-    /* scalloped frosting edge along the top of the RSVP tag */
+    /* scalloped edge along the top of the RSVP tag */
     .rsvp::before {
       content: "";
       position: absolute;
@@ -277,6 +310,7 @@
     .rsvp .script-title { color: var(--choc-dark); }
     .rsvp .note { color: var(--choc); }
     .rsvp strong { font-weight: 600; font-style: normal; }
+
     /* ---------- RSVP form ---------- */
     .rsvp-form {
       display: flex;
@@ -310,7 +344,7 @@
       background: rgba(255, 255, 255, 0.35);
     }
 
-    /* Yes / Maybe / No as pill buttons (real radio buttons hidden but still work) */
+    /* Sí / Tal vez / No as pill buttons (real radio buttons hidden but still work) */
     .pills { display: flex; gap: 10px; }
     .pills input { position: absolute; opacity: 0; width: 1px; height: 1px; }
     .pills label {
@@ -321,6 +355,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
       border: 1.5px solid var(--choc-dark);
       border-radius: 999px;
       font-size: 18px;
@@ -339,8 +374,8 @@
 
     .thanks { text-align: center; padding: 8px 0 4px; }
     .thanks:focus { outline: none; }
-    .thanks svg { width: 34px; animation: beat 1.2s ease-in-out infinite; }
-    @keyframes beat { 50% { transform: scale(1.18); } }
+    .thanks svg { width: 56px; color: var(--pink-deep); animation: beat 1.2s ease-in-out infinite; }
+    @keyframes beat { 50% { transform: scale(1.12); } }
     .thanks .script-title { margin: 4px 0 0; }
 
     .text-instead { margin: 18px 0 0; font-size: 17px; font-style: italic; color: var(--choc); }
@@ -354,7 +389,7 @@
     }
 
     /* =========================================================
-       Floating candies around the card
+       Floating bows around the card
        ========================================================= */
     .float {
       position: absolute;
@@ -377,16 +412,25 @@
     .f9  { top: 760px;  right: 4px;  width: 108px; --r: -6deg;  animation-delay: -1.2s; }
     .f10 { top: 1000px; right: 36px; width: 88px;  --r: 12deg;  animation-delay: -2.2s; }
 
-    /* Phones: candies peek in from the edges */
+    /* Bow colors (set with the "color" property) */
+    .pink  { color: var(--pink-candy); }
+    .deep  { color: var(--pink-deep); }
+    .brown { color: var(--bow-brown); }
+    .blush { color: var(--pink-light); }
+
+    /* Phones: bows peek in from the edges */
     @media (max-width: 860px) {
       .float { width: 58px !important; }
       .f1, .f2, .f3, .f4, .f5 { left: -18px; }
       .f6, .f7, .f8, .f9, .f10 { right: -18px; }
     }
     @media (max-width: 520px) {
-      .card { padding: 52px 28px 40px; border-radius: 200px 200px 26px 26px; }
+      .card { padding: 64px 28px 40px; border-radius: 200px 200px 26px 26px; }
       .card::before { border-radius: 184px 184px 16px 16px; }
       .card::after  { border-radius: 177px 177px 10px 10px; }
+      .card-bow { width: 120px; top: -54px; }
+      .ribbon-bow { width: 120px; }
+      .page { margin-top: 96px; }
       .medallion { width: 126px; height: 126px; }
       .medallion svg { width: 94px; }
       .caps { font-size: 11px; letter-spacing: 0.2em; }
@@ -416,21 +460,11 @@
       gap: 26px;
       padding: 24px;
       background-color: var(--pink);
-      background-image: inherit;        /* same sprinkles as the page */
+      background-image: inherit;        /* same pattern as the page */
       transition: opacity 0.7s ease, visibility 0.7s;
     }
     .envelope-screen.done { opacity: 0; visibility: hidden; }
-
     .envelope-screen .caps { color: var(--choc); }
-    .envelope-screen .intro-title {
-      margin: 0;
-      font-family: 'Pinyon Script', cursive;
-      font-weight: 400;
-      font-size: clamp(40px, 8vw, 58px);
-      color: var(--choc-dark);
-      text-align: center;
-      line-height: 1.1;
-    }
 
     /* The envelope itself is a <button> so it works with tap, click and keyboard */
     .envelope {
@@ -469,7 +503,7 @@
       box-shadow: 0 22px 40px rgba(46, 26, 17, 0.28);
     }
 
-    /* The letter peeking out */
+    /* The letter inside */
     .env-letter {
       z-index: 2;
       left: 6%; right: 6%;
@@ -481,7 +515,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding-top: 8%;
+      padding-top: 7%;
       transition: transform 0.9s cubic-bezier(.2,.8,.2,1) 0.55s;
     }
     .env-letter .mini {
@@ -490,10 +524,10 @@
       line-height: 1.05;
       color: var(--choc-dark);
     }
-    .env-letter svg { width: 14%; margin-bottom: 4%; }
+    .env-letter svg { width: 18%; margin-bottom: 3%; color: var(--pink-deep); }
     .open .env-letter { transform: translateY(-48%); }
 
-    /* Front pocket (a pink line + chocolate front) */
+    /* Front pocket (a pink line + white front) */
     .env-liner, .env-pocket { inset: 0; border-radius: 0 0 12px 12px; }
     .env-liner {
       z-index: 3;
@@ -525,29 +559,24 @@
     .env-flap .inside  { background: var(--pink-candy); transform: rotateX(180deg); }
     .open .env-flap { transform: rotateX(180deg); z-index: 0; }
 
-    /* Wax seal */
+    /* Bow "seal" where the flap closes */
     .env-seal {
       z-index: 7;
       left: 50%;
       top: 62%;
-      width: calc(var(--w) * 0.2);
-      height: calc(var(--w) * 0.2);
+      width: calc(var(--w) * 0.3);
       transform: translate(-50%, -50%);
-      border-radius: 50%;
-      background: var(--pink-deep);
-      box-shadow: inset 0 0 0 5px #C25C76, inset 0 0 0 7px var(--pink-candy), 0 4px 8px rgba(0,0,0,0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      color: var(--pink-deep);
+      filter: drop-shadow(0 4px 5px rgba(46, 26, 17, 0.3));
       transition: opacity 0.3s ease, transform 0.3s ease;
     }
-    .env-seal svg { width: 50%; }
+    .env-seal svg { display: block; width: 100%; }
     .open .env-seal { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
 
     .env-label {
       z-index: 7;
       left: 0; right: 0;
-      bottom: 9%;
+      bottom: 7%;
       text-align: center;
       font-family: 'Pinyon Script', cursive;
       font-size: calc(var(--w) * 0.07);
@@ -564,7 +593,7 @@
     .open .tap-hint { opacity: 0; }
     @keyframes pulse { 50% { opacity: 0.45; } }
 
-    /* Candies around the envelope */
+    /* Bows around the envelope */
     .env-candy { position: absolute; width: clamp(54px, 9vw, 96px); animation: bob 5s ease-in-out infinite; }
     .e1 { top: 8%;  left: 8%;  --r: -14deg; }
     .e2 { top: 12%; right: 9%; --r: 12deg;  animation-delay: -1.5s; }
@@ -582,7 +611,7 @@
       body.revealed .card { animation: none; }
     }
 
-    /* ---------- Chocolate footer ---------- */
+    /* ---------- Brown footer ---------- */
     footer {
       background: var(--choc-dark);
       color: var(--pink);
@@ -594,71 +623,41 @@
 <body>
 
   <!-- =========================================================
-       CANDY LIBRARY — draw once, reuse with <use href="#name">
+       BOW LIBRARY — draw once, reuse with <use href="#bow">
+       The bow takes its color from the CSS "color" property,
+       so class="pink", "deep", "brown" or "blush" recolors it.
        ========================================================= -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <symbol id="candy" viewBox="0 0 100 100">
-        <path d="M32 50 L6 32 L12 50 L6 68 Z" fill="#D9718A"/>
-        <path d="M68 50 L94 32 L88 50 L94 68 Z" fill="#D9718A"/>
-        <ellipse cx="50" cy="50" rx="22" ry="18" fill="#EF9AAF"/>
-        <path d="M42 34 Q36 50 42 66" stroke="#4A2C1F" stroke-width="5" fill="none"/>
-        <path d="M58 34 Q52 50 58 66" stroke="#4A2C1F" stroke-width="5" fill="none"/>
-        <ellipse cx="44" cy="42" rx="5" ry="3" fill="#FFF8F3" opacity="0.7"/>
+      <!-- Satin bow -->
+      <symbol id="bow" viewBox="0 0 100 100">
+        <!-- tails -->
+        <path d="M47 54 L32 90 L40 86 L45 95 L55 57 Z" fill="currentColor"/>
+        <path d="M53 54 L68 90 L60 86 L55 95 L45 57 Z" fill="currentColor"/>
+        <path d="M53 54 L68 90 L60 86 L55 95 L45 57 Z" fill="#000" fill-opacity=".12"/>
+        <!-- loops -->
+        <path d="M50 50 C34 20 4 22 7 46 C10 70 34 66 50 50 Z" fill="currentColor"/>
+        <path d="M50 50 C66 20 96 22 93 46 C90 70 66 66 50 50 Z" fill="currentColor"/>
+        <!-- folds (shadow inside the loops) -->
+        <path d="M50 50 C36 38 22 36 15 42 C24 45 36 47 50 50 Z" fill="#000" fill-opacity=".16"/>
+        <path d="M50 50 C64 38 78 36 85 42 C76 45 64 47 50 50 Z" fill="#000" fill-opacity=".16"/>
+        <!-- shine -->
+        <path d="M17 33 C23 27 31 27 37 32" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M63 32 C69 27 77 27 83 33" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- knot -->
+        <rect x="41" y="39" width="18" height="22" rx="7" fill="currentColor"/>
+        <rect x="41" y="39" width="18" height="22" rx="7" fill="#000" fill-opacity=".2"/>
+        <path d="M45 44 C48 42 52 42 55 44" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none" stroke-linecap="round"/>
       </symbol>
 
-      <symbol id="lollipop" viewBox="0 0 100 100">
-        <rect x="47" y="52" width="6" height="46" rx="3" fill="#FFF8F3" stroke="#8B5E46" stroke-width="2"/>
-        <circle cx="50" cy="36" r="30" fill="#EF9AAF" stroke="#4A2C1F" stroke-width="3"/>
-        <path d="M50 36 m0 -5 a5 5 0 1 1 -5 5 a10 10 0 1 1 10 10 a15 15 0 1 1 -15 -15 a20 20 0 1 1 20 20 a25 25 0 0 1 -25 -25"
-              stroke="#4A2C1F" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <path d="M44 62 Q50 70 56 62" stroke="#D9718A" stroke-width="5" fill="none" stroke-linecap="round"/>
-      </symbol>
-
-      <symbol id="bonbon" viewBox="0 0 100 100">
-        <circle cx="50" cy="52" r="30" fill="#4A2C1F"/>
-        <path d="M26 46 q6 -9 12 0 t12 0 t12 0 t12 0" stroke="#EF9AAF" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <ellipse cx="40" cy="36" rx="7" ry="4" fill="#8B5E46"/>
-        <path d="M18 60 L28 90 L72 90 L82 60 Z" fill="#F6C6D0" stroke="#D9718A" stroke-width="2"/>
-        <path d="M30 62 L36 90 M44 62 L46 90 M56 62 L54 90 M70 62 L64 90" stroke="#D9718A" stroke-width="2"/>
-      </symbol>
-
-      <symbol id="macaron" viewBox="0 0 100 100">
-        <ellipse cx="50" cy="64" rx="36" ry="15" fill="#EF9AAF"/>
-        <ellipse cx="50" cy="38" rx="36" ry="15" fill="#F6C6D0" stroke="#EF9AAF" stroke-width="2"/>
-        <rect x="16" y="46" width="68" height="11" rx="5.5" fill="#4A2C1F"/>
-        <ellipse cx="38" cy="33" rx="9" ry="3.5" fill="#FFF8F3" opacity="0.8"/>
-      </symbol>
-
-      <symbol id="cupcake" viewBox="0 0 100 100">
-        <path d="M26 58 L34 94 L66 94 L74 58 Z" fill="#8B5E46"/>
-        <path d="M36 58 L40 94 M50 58 L50 94 M64 58 L60 94" stroke="#4A2C1F" stroke-width="3"/>
-        <path d="M20 60 Q16 44 32 42 Q34 26 50 28 Q66 26 68 42 Q84 44 80 60 Z" fill="#EF9AAF"/>
-        <circle cx="52" cy="20" r="8" fill="#D9718A"/>
-        <path d="M52 12 Q56 4 62 4" stroke="#4A2C1F" stroke-width="2.5" fill="none"/>
-        <g stroke-linecap="round" stroke-width="3.5">
-          <line x1="32" y1="50" x2="36" y2="46" stroke="#4A2C1F"/>
-          <line x1="46" y1="40" x2="50" y2="44" stroke="#FFF8F3"/>
-          <line x1="60" y1="48" x2="65" y2="46" stroke="#4A2C1F"/>
-          <line x1="42" y1="52" x2="46" y2="54" stroke="#FFF8F3"/>
+      <!-- Polka-dot bow -->
+      <symbol id="bowdots" viewBox="0 0 100 100">
+        <use href="#bow"/>
+        <g fill="#FFF8F3" fill-opacity=".85">
+          <circle cx="22" cy="40" r="3.2"/><circle cx="33" cy="52" r="3"/><circle cx="26" cy="56" r="2.4"/>
+          <circle cx="78" cy="40" r="3.2"/><circle cx="67" cy="52" r="3"/><circle cx="74" cy="56" r="2.4"/>
+          <circle cx="42" cy="76" r="2.6"/><circle cx="58" cy="76" r="2.6"/><circle cx="50" cy="50" r="2.4"/>
         </g>
-      </symbol>
-
-      <symbol id="chocbar" viewBox="0 0 100 100">
-        <rect x="18" y="12" width="64" height="80" rx="6" fill="#4A2C1F"/>
-        <path d="M18 34 H82 M18 54 H82 M50 12 V54" stroke="#2E1A11" stroke-width="3"/>
-        <rect x="24" y="17" width="20" height="12" rx="2" fill="#6E4636"/>
-        <rect x="56" y="17" width="20" height="12" rx="2" fill="#6E4636"/>
-        <rect x="14" y="56" width="72" height="40" rx="4" fill="#EF9AAF"/>
-        <rect x="14" y="68" width="72" height="12" fill="#FFF8F3"/>
-        <path d="M44 74 l6 -4 l6 4 l-6 4 Z" fill="#D9718A"/>
-      </symbol>
-
-      <!-- Pink bonbon (for the dividers, so it shows up on the chocolate card) -->
-      <symbol id="pinkbonbon" viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="30" fill="#EF9AAF"/>
-        <path d="M26 46 q6 -9 12 0 t12 0 t12 0 t12 0" stroke="#2E1A11" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <ellipse cx="40" cy="34" rx="7" ry="4" fill="#FBE3E8"/>
       </symbol>
     </defs>
   </svg>
@@ -670,64 +669,52 @@
        ENVELOPE INTRO
        ========================================================= -->
   <div class="envelope-screen" id="envelopeScreen">
-    <svg class="env-candy e1" viewBox="0 0 100 100" aria-hidden="true"><use href="#lollipop"/></svg>
-    <svg class="env-candy e2" viewBox="0 0 100 100" aria-hidden="true"><use href="#macaron"/></svg>
-    <svg class="env-candy e3" viewBox="0 0 100 100" aria-hidden="true"><use href="#bonbon"/></svg>
-    <svg class="env-candy e4" viewBox="0 0 100 100" aria-hidden="true"><use href="#candy"/></svg>
+    <svg class="env-candy e1 brown" viewBox="0 0 100 100" aria-hidden="true"><use href="#bow"/></svg>
+    <svg class="env-candy e2 deep"  viewBox="0 0 100 100" aria-hidden="true"><use href="#bowdots"/></svg>
+    <svg class="env-candy e3 deep"  viewBox="0 0 100 100" aria-hidden="true"><use href="#bow"/></svg>
+    <svg class="env-candy e4 brown" viewBox="0 0 100 100" aria-hidden="true"><use href="#bowdots"/></svg>
 
-    <p class="caps" style="margin:0">Something sweet arrived for you</p>
+    <p class="caps" style="margin:0">Algo dulce llegó para ti</p>
 
-    <button class="envelope" id="openEnvelope" type="button" aria-label="Open the invitation">
+    <button class="envelope" id="openEnvelope" type="button" aria-label="Abrir la invitación">
       <span class="env-back"></span>
       <span class="env-letter">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#pinkbonbon"/></svg>
-        <span class="mini">A little sweet thing<br>is on the way</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bow"/></svg>
+        <span class="mini">Algo dulce<br>viene en camino</span>
       </span>
       <span class="env-liner"></span>
       <span class="env-pocket"></span>
       <span class="env-flap"><i class="outside"></i><i class="inside"></i></span>
-      <span class="env-seal">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34 C8 25 4 18 8 12 C11 7 17 8 20 13 C23 8 29 7 32 12 C36 18 32 25 20 34Z" fill="#FBE3E8"/></svg>
-      </span>
-      <span class="env-label">You're invited</span>
+      <span class="env-seal"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bow"/></svg></span>
+      <span class="env-label">Te invitamos</span>
     </button>
 
-    <p class="caps tap-hint">Tap the seal to open</p>
+    <p class="caps tap-hint">Toca el lazo para abrir</p>
   </div>
 
-  <!-- Chocolate drip header -->
-  <svg class="drip" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#2E1A11" d="M0 0 L0 48
-      L40 48 C50 48 46 95 60 95 C74 95 70 48 80 48
-      L170 48 C180 48 176 70 190 70 C204 70 200 48 210 48
-      L280 48 C290 48 286 110 300 110 C314 110 310 48 320 48
-      L410 48 C420 48 416 80 430 80 C444 80 440 48 450 48
-      L540 48 C550 48 546 100 560 100 C574 100 570 48 580 48
-      L670 48 C680 48 676 66 690 66 C704 66 700 48 710 48
-      L780 48 C790 48 786 115 800 115 C814 115 810 48 820 48
-      L910 48 C920 48 916 78 930 78 C944 78 940 48 950 48
-      L1040 48 C1050 48 1046 104 1060 104 C1074 104 1070 48 1080 48
-      L1140 48 C1150 48 1146 72 1160 72 C1174 72 1170 48 1180 48
-      L1200 48 L1200 0 Z"/>
-  </svg>
+  <!-- Satin ribbon across the top -->
+  <div class="ribbon" aria-hidden="true"></div>
 
   <main class="page">
 
-    <!-- Floating candies (decorative) -->
-    <svg class="float f1"  viewBox="0 0 100 100" aria-hidden="true"><use href="#lollipop"/></svg>
-    <svg class="float f2"  viewBox="0 0 100 100" aria-hidden="true"><use href="#bonbon"/></svg>
-    <svg class="float f3"  viewBox="0 0 100 100" aria-hidden="true"><use href="#candy"/></svg>
-    <svg class="float f4"  viewBox="0 0 100 100" aria-hidden="true"><use href="#cupcake"/></svg>
-    <svg class="float f5"  viewBox="0 0 100 100" aria-hidden="true"><use href="#macaron"/></svg>
-    <svg class="float f6"  viewBox="0 0 100 100" aria-hidden="true"><use href="#candy"/></svg>
-    <svg class="float f7"  viewBox="0 0 100 100" aria-hidden="true"><use href="#chocbar"/></svg>
-    <svg class="float f8"  viewBox="0 0 100 100" aria-hidden="true"><use href="#macaron"/></svg>
-    <svg class="float f9"  viewBox="0 0 100 100" aria-hidden="true"><use href="#lollipop"/></svg>
-    <svg class="float f10" viewBox="0 0 100 100" aria-hidden="true"><use href="#bonbon"/></svg>
+    <!-- Floating bows (decorative) -->
+    <svg class="float f1 deep"   viewBox="0 0 100 100" aria-hidden="true"><use href="#bow"/></svg>
+    <svg class="float f2 brown"  viewBox="0 0 100 100" aria-hidden="true"><use href="#bowdots"/></svg>
+    <svg class="float f3 blush"  viewBox="0 0 100 100" aria-hidden="true"><use href="#bow"/></svg>
+    <svg class="float f4 deep"   viewBox="0 0 100 100" aria-hidden="true"><use href="#bowdots"/></svg>
+    <svg class="float f5 brown"  viewBox="0 0 100 100" aria-hidden="true"><use href="#bow"/></svg>
+    <svg class="float f6 brown"  viewBox="0 0 100 100" aria-hidden="true"><use href="#bow"/></svg>
+    <svg class="float f7 deep"   viewBox="0 0 100 100" aria-hidden="true"><use href="#bowdots"/></svg>
+    <svg class="float f8 blush"  viewBox="0 0 100 100" aria-hidden="true"><use href="#bow"/></svg>
+    <svg class="float f9 brown"  viewBox="0 0 100 100" aria-hidden="true"><use href="#bowdots"/></svg>
+    <svg class="float f10 deep"  viewBox="0 0 100 100" aria-hidden="true"><use href="#bow"/></svg>
 
     <article class="card">
 
-      <!-- Bear in a pink medallion -->
+      <!-- Big bow on top of the card -->
+      <svg class="card-bow" viewBox="0 0 100 100" aria-hidden="true"><use href="#bow"/></svg>
+
+      <!-- Bear with a pink bow, in a pink medallion -->
       <div class="medallion">
         <svg viewBox="0 0 150 132" aria-hidden="true">
           <circle cx="35" cy="38" r="22" fill="#8B5E46"/>
@@ -742,108 +729,103 @@
           <circle cx="93" cy="68" r="5" fill="#2E1A11"/>
           <circle cx="47" cy="86" r="7" fill="#EF9AAF" opacity="0.85"/>
           <circle cx="103" cy="86" r="7" fill="#EF9AAF" opacity="0.85"/>
-          <path d="M75 30 L54 18 L56 44 Z" fill="#D9718A"/>
-          <path d="M75 30 L96 18 L94 44 Z" fill="#D9718A"/>
-          <circle cx="75" cy="31" r="7" fill="#B9566F"/>
+          <svg x="45" y="8" width="60" height="60" viewBox="0 0 100 100" style="color:#D9718A"><use href="#bow"/></svg>
         </svg>
       </div>
 
-      <p class="caps eyebrow">Please join us for a baby shower</p>
-      <h1>A little sweet thing<br>is on the way</h1>
+      <p class="caps eyebrow">Te invitamos a un baby shower</p>
+      <h1>Algo dulce<br>viene en camino</h1>
 
-      <p class="honoring">Welcoming</p>
+      <p class="honoring">celebrando la llegada de</p>
       <p class="name">Baby Hailey</p>
 
-      <div class="ornament" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#pinkbonbon"/></svg></div>
+      <div class="ornament" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#bow"/></svg></div>
 
-      <section aria-label="Date and time">
+      <section aria-label="Fecha y hora">
         <div class="date">
-          <span class="side caps">Saturday</span>
+          <span class="side caps">Sábado</span>
           <span class="day">13</span>
           <span class="side caps">2 PM</span>
         </div>
-        <p class="month">February · 2027</p>
+        <p class="month">Febrero · 2027</p>
       </section>
 
-      <p class="venue">Centro Comunal Reparto De Montellano</p>
-      <p class="address">4V93+JCH, Cayey, PR</p>
-      <a class="directions caps" href="https://maps.app.goo.gl/cEf8XH8XZEFYzAJh7" target="_blank" rel="noopener">Get directions</a>
+      <p class="venue">Centro Comunitario Villas del Carmen</p>
+      <p class="address">62XC+684, Gurabo, PR 00778</p>
+      <a class="directions caps" href="https://share.google/LlW3OcJ3726ZEMEzM" target="_blank" rel="noopener">Cómo llegar</a>
 
-      <div class="ornament" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#pinkbonbon"/></svg></div>
+      <div class="ornament" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#bow"/></svg></div>
 
       <!-- Registry -->
       <section aria-labelledby="registry-title">
-        <h2 class="script-title" id="registry-title">Sweet gifts</h2>
-        <p class="note">She's registered at</p>
+        <h2 class="script-title" id="registry-title">Regalitos</h2>
+        <p class="note">Su lista de regalos está en</p>
         <div class="buttons">
-          <!-- ✏️ EDIT: paste each registry link inside href="..." and change the store name -->
-          <a class="btn btn-ghost" href="https://www.example.com/registry-1" target="_blank" rel="noopener">Amazon Registry</a>
+          <a class="btn btn-ghost" href="https://www.amazon.com/baby-reg/nayaraenid-opiocorsino-march-2027-guayama/C2ZM6D33BWW3?ref_=cm_sw_r_apin_dp_DJ189KEH60X15FE3849Q&amp;language=en-US" target="_blank" rel="noopener">Registro en Amazon</a>
         </div>
       </section>
 
       <!-- RSVP -->
       <section class="rsvp" aria-labelledby="rsvp-title">
-        <h2 class="script-title" id="rsvp-title">Kindly reply</h2>
+        <h2 class="script-title" id="rsvp-title">Confirma tu asistencia</h2>
         <!-- ✏️ EDIT: RSVP deadline -->
-        <p class="note">by <strong>January 15, 2027</strong></p>
+        <p class="note">antes del <strong>15 de enero de 2027</strong></p>
 
         <form class="rsvp-form" id="rsvpForm" novalidate>
           <div class="field">
-            <label for="rsvpName" class="caps">Your Name</label>
-            <input id="rsvpName" type="text" autocomplete="name" required placeholder="First &amp; last name">
+            <label for="rsvpName" class="caps">Tu nombre</label>
+            <input id="rsvpName" type="text" autocomplete="name" required placeholder="Nombre y apellido">
           </div>
 
+          <!-- The values stay "Yes / Maybe / No" so they match the Google Form; only the labels are in Spanish -->
           <fieldset class="field">
-            <legend class="caps">Will you be joining us?</legend>
+            <legend class="caps">¿Nos acompañarás?</legend>
             <div class="pills">
               <input type="radio" id="yes" name="attending" value="Yes" required>
-              <label for="yes">Yes</label>
+              <label for="yes">Sí</label>
               <input type="radio" id="maybe" name="attending" value="Maybe">
-              <label for="maybe">Maybe</label>
+              <label for="maybe">Tal vez</label>
               <input type="radio" id="no" name="attending" value="No">
               <label for="no">No</label>
             </div>
           </fieldset>
 
-          <!-- Plus one: only shows for Yes or Maybe -->
+          <!-- Plus one: only shows for Sí or Tal vez -->
           <fieldset class="field" id="plusOneSection" hidden>
-            <legend class="caps">Bringing a plus one?</legend>
+            <legend class="caps">¿Traerás acompañante?</legend>
             <div class="pills">
               <input type="radio" id="solo" name="plusone" value="no" checked>
-              <label for="solo">Just me</label>
+              <label for="solo">Solo yo</label>
               <input type="radio" id="withGuest" name="plusone" value="yes">
-              <label for="withGuest">Plus one</label>
+              <label for="withGuest">Con acompañante</label>
             </div>
           </fieldset>
 
           <div class="field" id="plusOneNameField" hidden>
-            <label for="plusOneName" class="caps">Plus one's name</label>
-            <input id="plusOneName" type="text" autocomplete="off" placeholder="First &amp; last name">
+            <label for="plusOneName" class="caps">Nombre de tu acompañante</label>
+            <input id="plusOneName" type="text" autocomplete="off" placeholder="Nombre y apellido">
           </div>
 
           <p class="form-error" id="rsvpError" role="alert"></p>
-          <button class="btn btn-choc" type="submit" id="rsvpSubmit">Send RSVP</button>
+          <button class="btn btn-choc" type="submit" id="rsvpSubmit">Enviar</button>
         </form>
 
         <!-- Shown after they send it -->
         <div class="thanks" id="rsvpThanks" hidden tabindex="-1">
-          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34 C8 25 4 18 8 12 C11 7 17 8 20 13 C23 8 29 7 32 12 C36 18 32 25 20 34Z" fill="#2E1A11"/></svg>
-          <p class="script-title" id="thanksTitle">Thank you!</p>
-          <p class="note" id="thanksMsg">Your RSVP is on its way.</p>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bow"/></svg>
+          <p class="script-title" id="thanksTitle">¡Gracias!</p>
+          <p class="note" id="thanksMsg">Recibimos tu respuesta.</p>
         </div>
 
-        <!-- ✏️ EDIT: phone number after "sms:" with country code, e.g. +14075551234 -->
-        <p class="text-instead">Questions? <a href="sms:+17873128867">Text Nayara</a></p>
+        <p class="text-instead">¿Preguntas? <a href="sms:+17873128867">Escríbele a Nayara</a></p>
       </section>
 
-      <p class="closing">sweets, smiles &amp; lots of love</p>
+      <p class="closing">con lazos, dulzura y mucho amor</p>
     </article>
   </main>
 
-  <!-- ✏️ EDIT: your names -->
-  <footer class="caps">With love · Nayara Y Manuel</footer>
+  <footer class="caps">Con amor · Nayara y Manuel</footer>
 
-  
   <!-- =========================================================
        ENVELOPE SCRIPT — opens the envelope, then reveals the invite
        ========================================================= -->
@@ -912,17 +894,17 @@
       const bringingGuest = answer && answer.value !== 'No' && checked('plusone').value === 'yes';
       const plusOneName   = plusOneInput.value.trim();
 
-      if (!name)   { errorBox.textContent = 'Please add your name.'; return; }
-      if (!answer) { errorBox.textContent = 'Please choose Yes, Maybe or No.'; return; }
-      if (bringingGuest && !plusOneName) { errorBox.textContent = "Please add your plus one's name."; return; }
+      if (!name)   { errorBox.textContent = 'Por favor escribe tu nombre.'; return; }
+      if (!answer) { errorBox.textContent = 'Por favor escoge Sí, Tal vez o No.'; return; }
+      if (bringingGuest && !plusOneName) { errorBox.textContent = 'Por favor escribe el nombre de tu acompañante.'; return; }
 
       const data = new URLSearchParams();
       data.append(GOOGLE_FORM.ENTRY_NAME, name);
       data.append(GOOGLE_FORM.ENTRY_ATTENDING, answer.value);
-      data.append(GOOGLE_FORM.ENTRY_PLUS_ONE, bringingGuest ? plusOneName : 'None');
+      data.append(GOOGLE_FORM.ENTRY_PLUS_ONE, bringingGuest ? plusOneName : 'Ninguno');
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending…';
+      submitBtn.textContent = 'Enviando…';
 
       try {
         await fetch(`https://docs.google.com/forms/d/e/${GOOGLE_FORM.FORM_ID}/formResponse`, {
@@ -933,11 +915,11 @@
 
         const firstName = name.split(' ')[0];
         const messages = {
-          Yes:   [`Yay, ${firstName}!`, bringingGuest
-                    ? `You and ${plusOneName.split(' ')[0]} are on the list. We can't wait to celebrate with you!`
-                    : "You're on the list. We can't wait to celebrate with you!"],
-          Maybe: [`Thanks, ${firstName}!`, "We hope you can make it! Please let us know once you're sure."],
-          No:    [`Thank you, ${firstName}`, "We'll miss you! Thank you for letting us know."]
+          Yes:   [`¡Qué alegría, ${firstName}!`, bringingGuest
+                    ? `Tú y ${plusOneName.split(' ')[0]} ya están en la lista. ¡Los esperamos para celebrar!`
+                    : '¡Ya estás en la lista! Te esperamos para celebrar.'],
+          Maybe: [`¡Gracias, ${firstName}!`, 'Esperamos que puedas venir. Avísanos cuando sepas.'],
+          No:    [`Gracias, ${firstName}`, '¡Te vamos a extrañar! Gracias por avisarnos.']
         };
         document.getElementById('thanksTitle').textContent = messages[answer.value][0];
         document.getElementById('thanksMsg').textContent   = messages[answer.value][1];
@@ -947,9 +929,9 @@
         thanks.hidden = false;
         thanks.focus();
       } catch (err) {
-        errorBox.textContent = "Hmm, that didn't send. Please check your connection and try again.";
+        errorBox.textContent = 'No se pudo enviar. Revisa tu conexión e intenta otra vez.';
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Send RSVP';
+        submitBtn.textContent = 'Enviar';
       }
     });
   </script>
